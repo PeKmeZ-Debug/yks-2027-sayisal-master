@@ -1,27 +1,68 @@
 {
-  "id": "/yks-2027-sayisal-master/",
+  "id": "/",
   "name": "2027 YKS Sayısal Master System",
   "short_name": "YKS 2027",
-  "description": "2027 YKS Sayısal konu takip haritası, 6 saatlik günlük program, odak kronometresi, deneme net grafiği, yanlış soru defteri, görsel destekli AI Koç ve Supabase bulut eşitleme uygulaması.",
-  "start_url": "./",
+  "description": "2027 YKS Sayısal akademik ana harita, konu takibi, çalışma planı ve deneme analizi PWA uygulaması",
+  "start_url": ".",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#090d16",
   "theme_color": "#0f172a",
   "categories": ["education", "productivity"],
+  "lang": "tr",
+  "dir": "ltr",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": ["any", "maskable"]
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": ["any", "maskable"]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "2027 YKS Sayısal Master System - Ana Ekran"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Konu Haritası",
+      "short_name": "Konular",
+      "url": "?tab=topics",
+      "description": "Tüm TYT-AYT konularına git",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Çalışma Planı",
+      "short_name": "Plan",
+      "url": "?tab=plan",
+      "description": "4 fazlı çalışma planını görüntüle",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Akademik Danışman",
+      "short_name": "AI Danışman",
+      "url": "?tab=ai",
+      "description": "Gemini destekli akademik danışman",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Deneme Analizi",
+      "short_name": "Deneme",
+      "url": "?tab=exams",
+      "description": "Deneme net grafiği ve yanlış defteri",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
