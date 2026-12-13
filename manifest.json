@@ -1,12 +1,26 @@
 {
-  "background_color": "#ffffff",
-  "description": "2027 YKS Sayısal konu takip, günlük program, kronometre, deneme analizi, AI Koç ve bulut eşitleme uygulaması.",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/yks-2027-sayisal-master/",
   "name": "2027 YKS Sayısal Master System",
-  "orientation": "portrait",
-  "scope": "/",
   "short_name": "YKS 2027",
-  "start_url": "/",
-  "theme_color": "#0f172a"
+  "description": "2027 YKS Sayısal konu takip, 6 saatlik günlük program, odak kronometresi, deneme net grafiği, yanlış soru defteri, görsel destekli AI Koç ve Supabase bulut eşitleme uygulaması.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
