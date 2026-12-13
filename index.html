@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr" class="dark">
-<<link rel="manifest" href="./manifest.json">>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>2027 YKS Sayısal Master System</title>
@@ -9,6 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="YKS 2027">
+    <link rel="manifest" href="./manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -1817,92 +1818,7 @@ Sadece aşağıdaki JSON dizisi formatında yanıt ver, başka açıklama yazma:
             reader.readAsText(file);
         }
 
-        function generatePngIconDataUrl(size) {
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-
-            const grad = ctx.createLinearGradient(0, 0, size, size);
-            grad.addColorStop(0, '#4f46e5');
-            grad.addColorStop(1, '#7c3aed');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, size, size);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = `800 ${Math.round(size * 0.28)}px Inter, sans-serif`;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('YKS', size / 2, size * 0.44);
-
-            ctx.font = `700 ${Math.round(size * 0.14)}px Inter, sans-serif`;
-            ctx.fillStyle = '#e0e7ff';
-            ctx.fillText('2027', size / 2, size * 0.69);
-
-            return canvas.toDataURL('image/png');
-        }
-
-        function initPwaManifestAndWorker() {
-            const icon192 = generatePngIconDataUrl(192);
-            const icon512 = generatePngIconDataUrl(512);
-
-            const manifest = {
-                id: "/yks-2027-sayisal-master/",
-                name: "2027 YKS Sayısal Master System",
-                short_name: "YKS 2027",
-                description: "2027 YKS Sayısal konu takip haritası, 6 saatlik günlük program, odak kronometresi, deneme net grafiği, yanlış soru defteri, AI Koç ve bulut eşitleme uygulaması.",
-                start_url: ".",
-                scope: ".",
-                display: "standalone",
-                orientation: "portrait",
-                categories: ["education", "productivity"],
-                background_color: "#090d16",
-                theme_color: "#0f172a",
-                icons: [
-                    {
-                        src: icon192,
-                        sizes: "192x192",
-                        type: "image/png",
-                        purpose: "any maskable"
-                    },
-                    {
-                        src: icon512,
-                        sizes: "512x512",
-                        type: "image/png",
-                        purpose: "any maskable"
-                    }
-                ]
-            };
-
-            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-            const link = document.createElement('link');
-            link.rel = 'manifest';
-            link.href = URL.createObjectURL(manifestBlob);
-            document.head.appendChild(link);
-
-            if ('serviceWorker' in navigator) {
-                const swCode = `
-                    self.addEventListener('install', (event) => {
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('activate', (event) => {
-                        event.waitUntil(self.clients.claim());
-                    });
-                    self.addEventListener('fetch', (event) => {
-                        if (event.request.method !== 'GET') return;
-                        event.respondWith(
-                            fetch(event.request).catch(() => caches.match(event.request))
-                        );
-                    });
-                `;
-                const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                const swUrl = URL.createObjectURL(swBlob);
-                navigator.serviceWorker.register(swUrl).catch(() => {});
-            }
-        }
-
         window.onload = async function() {
-            initPwaManifestAndWorker();
             loadState();
             if (appState.stopwatch && appState.stopwatch.running) {
                 startStopwatchTicker();
