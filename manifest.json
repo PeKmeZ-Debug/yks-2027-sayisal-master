@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "2027 YKS Sayısal konu takip, günlük program, kronometre, deneme analizi, AI Koç ve bulut eşitleme uygulaması.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "2027 YKS Sayısal Master System",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "YKS 2027",
+  "start_url": "/",
+  "theme_color": "#0f172a"
+}
