@@ -4,38 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>2027 YKS Sayısal Master System</title>
-    <meta name="description" content="2027 YKS Sayısal akademik ana harita, konu takibi, çalışma planı ve deneme analizi PWA uygulaması">
     <meta name="theme-color" content="#0f172a">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="YKS 2027">
     <link rel="manifest" href="./manifest.json">
-    <link rel="icon" type="image/png" sizes="32x32" href="./icon-192.png">
-    <link rel="apple-touch-icon" href="./icon-192.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] }
-                }
-            }
-        }
+        tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
     </script>
     <style>
         * { -webkit-tap-highlight-color: transparent; }
         body { font-family: 'Inter', sans-serif; background-color: #090d16; color: #f1f5f9; overscroll-behavior-y: none; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .tabular-nums { font-variant-numeric: tabular-nums; }
-        .glass { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#090d16] text-slate-100 selection:bg-indigo-500/30">
-
     <!-- HEADER -->
     <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800/80 px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -77,11 +61,8 @@
             </button>
         </div>
     </nav>
-
-    <!-- MAIN -->
     <main class="flex-1 w-full max-w-4xl mx-auto px-3.5 sm:px-6 pt-4 pb-28">
-
-        <!-- SEKME: DASHBOARD -->
+        <!-- DASHBOARD -->
         <section id="tab-dashboard" class="space-y-4">
             <div class="bg-gradient-to-r from-indigo-950/90 via-slate-900 to-slate-900 border border-indigo-500/25 rounded-2xl p-4 sm:p-5 shadow-lg shadow-black/20">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -150,7 +131,19 @@
             </div>
         </section>
 
-        <!-- SEKME: ÇALIŞMA PLANI (4 FAZ) -->
+        <!-- KONU HARİTASI -->
+        <section id="tab-topics" class="hidden space-y-4">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                    <input id="topic-search" oninput="renderTopics()" type="text" placeholder="Konu, alt başlık veya ders ara (örn: Türev, Mol, Parabol)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div id="subject-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+            <div id="topics-list" class="space-y-3"></div>
+        </section>
+
+        <!-- 4 FAZLI PLAN -->
         <section id="tab-plan" class="hidden space-y-4">
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
@@ -226,8 +219,7 @@
             </div>
         </section>
 
-        <!-- SEKME: KONU HARİTASI -->
-        <!-- SEKME: GÜNLÜK PROGRAM -->
+        <!-- GÜNLÜK PROGRAM -->
         <section id="tab-daily" class="hidden space-y-4">
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
@@ -268,7 +260,6 @@
                             <div class="flex justify-between"><span>Konu: Fizik, Kimya, Biyoloji rotasyon</span><span class="text-slate-500">Faaz 1</span></div>
                         </div>
                     </div>
-        <section id="tab-topics" class="hidden space-y-4">
                     <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-3.5">
                         <div class="flex items-center gap-2 mb-1">
                             <span class="text-[10px] font-bold bg-blue-500 text-white px-2 py-0.5 rounded">4</span>
@@ -302,7 +293,8 @@
                 </div>
             </div>
         </section>
-        <!-- SEKME: AI KOÇ -->
+
+        <!-- AI KOÇ -->
         <section id="tab-ai" class="hidden space-y-4">
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
@@ -312,29 +304,20 @@
                     </h3>
                     <span id="ai-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">Yerel Mod</span>
                 </div>
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 h-[300px] overflow-y-auto space-y-3 font-mono text-xs text-green-300 selection:bg-emerald-500/20" id="ai-chat">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 h-[300px] overflow-y-auto space-y-3 font-mono text-xs text-green-300" id="ai-chat">
                     <div class="flex gap-2">
                         <div class="w-6 h-6 rounded-full bg-indigo-500/20 flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-3 h-3 text-indigo-400"></i></div>
-                        <div class="text-slate-300">Merhaba! Ben 2027 YKS Sayısal AI akademik danışmanınız. Konularınızı, çalışma planınızı veya yanlış analizlerinizi sormayla kendimi geliştireceğim.</div>
+                        <div class="text-slate-300">Merhaba! Ben 2027 YKS Sayısal AI akademik danışmanınız. API anahtarınızı ekleyerek konu anlatımı, deneme analizi ve çalışma stratejisi alabilirsiniz.</div>
                     </div>
                 </div>
                 <div class="relative mt-3">
-                    <textarea id="ai-input" rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 resize-none" placeholder="Sorunuzu yazın (örn: 'Türev konusunu nasıl öğrenmeliyim?')"></textarea>
+                    <textarea id="ai-input" rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500 resize-none" placeholder="Sorunuzu yazın..."></textarea>
                     <button id="ai-send" class="absolute right-3 bottom-3 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-lg transition shadow-lg shadow-indigo-500/30">Gönder</button>
                 </div>
             </div>
         </section>
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-3">
-                <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-                    <input id="topic-search" oninput="renderTopics()" type="text" placeholder="Konu, alt başlık veya ders ara (örn: Türev, Mol, Parabol)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500">
-                </div>
-                <div id="subject-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
-            </div>
 
-            <div id="topics-list" class="space-y-3"></div>
-        </section>
-        <!-- SEKME: DENEME ANALİZİ -->
+        <!-- DENEME ANALİZİ -->
         <section id="tab-exams" class="hidden space-y-4">
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
@@ -372,23 +355,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 mt-3">
-                    <div class="flex items-center justify-between text-xs text-slate-400 font-medium mb-1.5">
-                        <span>Yanlış Defteri (Kategori Bazlı)</span><span class="text-xs font-bold text-indigo-400">0 kayıt</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 text-xs">
-                        <div class="bg-slate-950 p-2 rounded border border-slate-800"><div class="text-indigo-400 font-bold">Bilmeme</div><div class="text-slate-300">0</div></div>
-                        <div class="bg-slate-950 p-2 rounded border border-slate-800"><div class="text-amber-400 font-bold">Uygulama Hatası</div><div class="text-slate-300">0</div></div>
-                        <div class="bg-slate-950 p-2 rounded border border-slate-800"><div class="text-blue-400 font-bold">İşlem Hatası</div><div class="text-slate-300">0</div></div>
-                        <div class="bg-slate-950 p-2 rounded border border-slate-800"><div class="text-rose-400 font-bold">Yanlış Okuma</div><div class="text-slate-300">0</div></div>
-                        <div class="bg-slate-950 p-2 rounded border border-slate-800"><div class="text-purple-400 font-bold">Süre Yetmeme</div><div class="text-slate-300">0</div></div>
-                        <div class="bg-slate-950 p-2 rounded border border-slate-800"><div class="text-slate-400 font-bold">Bağlantı Kuramama</div><div class="text-slate-300">0</div></div>
-                    </div>
-                </div>
             </div>
         </section>
 
-        <!-- MODAL: API & BULUT -->
+        <!-- AYARLAR MODALI -->
         <div id="settings-modal" class="fixed inset-0 z-50 hidden">
             <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeSettingsModal()"></div>
             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl transform transition scale-100">
@@ -422,10 +392,8 @@
             </div>
         </div>
     </main>
-</body>
-</html>
 
-<script>
+    <script>
 // ==================== VERİ YAPILARI ====================
 const SUBJECTS = [
   { key: 'mat', name: 'Matematik', color: 'text-indigo-400', bg: 'bg-indigo-500/10', border: 'border-indigo-500/30' },
@@ -451,6 +419,17 @@ const TOPICS = [
   { id: 11, subj: 'mat', title: 'Mantık', type: 'TYT', importance: 6, phase: 2 },
   { id: 12, subj: 'mat', title: 'Kümeler', type: 'TYT', importance: 7, phase: 2 },
   { id: 13, subj: 'mat', title: 'Fonksiyonlar (TYT Düzeyi)', type: 'TYT', importance: 10, phase: 2 },
+  { id: 14, subj: 'mat', title: 'Polinomlar (TYT Düzeyi)', type: 'TYT', importance: 6, phase: 2 },
+  { id: 15, subj: 'mat', title: 'Permütasyon, Kombinasyon ve Olasılık', type: 'TYT', importance: 8, phase: 2 },
+  { id: 16, subj: 'mat', title: 'Veri ve İstatistik', type: 'TYT', importance: 7, phase: 2 },
+  { id: 17, subj: 'geo', title: 'Doğruda ve Üçgende Temel Kavramlar', type: 'TYT', importance: 9, phase: 1 },
+  { id: 18, subj: 'geo', title: 'Dik Üçgen ve Trigonometri (Temel)', type: 'TYT', importance: 10, phase: 1 },
+  { id: 19, subj: 'geo', title: 'Üçgenlerde Eşlik ve Benzerlik', type: 'TYT', importance: 9, phase: 1 },
+  { id: 20, subj: 'geo', title: 'Üçgenin Yardımcı Elemanları', type: 'TYT', importance: 7, phase: 1 },
+  { id: 21, subj: 'geo', title: 'Üçgende Alan', type: 'TYT', importance: 8, phase: 2 },
+  { id: 22, subj: 'geo', title: 'Çokgenler ve Dörtgenler', type: 'TYT', importance: 8, phase: 2 },
+  { id: 23, subj: 'geo', title: 'Özel Dörtgenler', type: 'TYT', importance: 9, phase: 2 },
+  { id: 24, subj: 'geo', title: 'Katı Cisimler (TYT Kapsamı)', type: 'TYT', importance: 9, phase: 2 },
   { id: 25, subj: 'mat', title: 'Temel Kavramlar, Denklem ve Eşitsizlikler (AYT)', type: 'AYT', importance: 8, phase: 1 },
   { id: 26, subj: 'mat', title: 'Mantık ve Kümeler (AYT)', type: 'AYT', importance: 6, phase: 1 },
   { id: 27, subj: 'mat', title: 'Fonksiyonlar ve Uygulamalar', type: 'AYT', importance: 10, phase: 2 },
@@ -470,9 +449,7 @@ const TOPICS = [
   { id: 41, subj: 'geo', title: 'Doğrunun Analitik İncelenmesi', type: 'AYT', importance: 10, phase: 3 },
   { id: 42, subj: 'geo', title: 'Çemberin Analitik İncelenmesi', type: 'AYT', importance: 8, phase: 3 },
   { id: 43, subj: 'geo', title: 'Dönüşümler Geometrisi', type: 'AYT', importance: 8, phase: 3 },
-  { id: 44, subj: 'geo', title: 'Katı Cisimler (Uzay Geometri)', type: 'AYT', importance: 8, phase: 3 }
-];
-  // TYT Fizik
+  { id: 44, subj: 'geo', title: 'Katı Cisimler (Uzay Geometri)', type: 'AYT', importance: 8, phase: 3 },
   { id: 45, subj: 'fiz', title: 'Fizik Bilimine Giriş', type: 'TYT', importance: 5, phase: 1 },
   { id: 46, subj: 'fiz', title: 'Madde ve Özellikleri', type: 'TYT', importance: 7, phase: 1 },
   { id: 47, subj: 'fiz', title: 'Hareket ve Kuvvet', type: 'TYT', importance: 10, phase: 1 },
@@ -483,7 +460,6 @@ const TOPICS = [
   { id: 52, subj: 'fiz', title: 'Basınç ve Kaldırma Kuvveti', type: 'TYT', importance: 8, phase: 1 },
   { id: 53, subj: 'fiz', title: 'Dalgalar (TYT)', type: 'TYT', importance: 7, phase: 1 },
   { id: 54, subj: 'fiz', title: 'Optik', type: 'TYT', importance: 9, phase: 1 },
-  // AYT Fizik
   { id: 55, subj: 'fiz', title: 'Vektörler ve Bağıl Hareket', type: 'AYT', importance: 8, phase: 2 },
   { id: 56, subj: 'fiz', title: 'Newton Yasaları, Sabit İvmeli Hareket ve Atışlar', type: 'AYT', importance: 10, phase: 2 },
   { id: 57, subj: 'fiz', title: 'İş, Güç ve Enerji (AYT)', type: 'AYT', importance: 8, phase: 2 },
@@ -495,9 +471,7 @@ const TOPICS = [
   { id: 63, subj: 'fiz', title: 'Basit Harmonik Hareket', type: 'AYT', importance: 9, phase: 3 },
   { id: 64, subj: 'fiz', title: 'Dalga Mekaniği ve Elektromanyetik Dalgalar', type: 'AYT', importance: 9, phase: 3 },
   { id: 65, subj: 'fiz', title: 'Atom Fiziği, Parçacık Fiziği ve Radyoaktivite', type: 'AYT', importance: 7, phase: 3 },
-  { id: 66, subj: 'fiz', title: 'Modern Fizik ve Teknolojideki Uygulamaları', type: 'AYT', importance: 8, phase: 3 }
-];
-  // TYT Kimya
+  { id: 66, subj: 'fiz', title: 'Modern Fizik ve Teknolojideki Uygulamaları', type: 'AYT', importance: 8, phase: 3 },
   { id: 67, subj: 'kim', title: 'Kimya Bilimi', type: 'TYT', importance: 6, phase: 1 },
   { id: 68, subj: 'kim', title: 'Atom ve Periyodik Sistem', type: 'TYT', importance: 9, phase: 1 },
   { id: 69, subj: 'kim', title: 'Kimyasal Türler Arası Etkileşimler', type: 'TYT', importance: 10, phase: 1 },
@@ -507,7 +481,6 @@ const TOPICS = [
   { id: 73, subj: 'kim', title: 'Karışımlar', type: 'TYT', importance: 8, phase: 1 },
   { id: 74, subj: 'kim', title: 'Asitler, Bazlar ve Tuzlar', type: 'TYT', importance: 8, phase: 1 },
   { id: 75, subj: 'kim', title: 'Kimya Her Yerde', type: 'TYT', importance: 3, phase: 1 },
-  // AYT Kimya
   { id: 76, subj: 'kim', title: 'Modern Atom Teorisi', type: 'AYT', importance: 8, phase: 2 },
   { id: 77, subj: 'kim', title: 'Gazlar', type: 'AYT', importance: 9, phase: 2 },
   { id: 78, subj: 'kim', title: 'Sıvı Çözeltiler ve Çözünürlük', type: 'AYT', importance: 9, phase: 2 },
@@ -517,9 +490,7 @@ const TOPICS = [
   { id: 82, subj: 'kim', title: 'Asit–Baz Dengesi', type: 'AYT', importance: 10, phase: 3 },
   { id: 83, subj: 'kim', title: 'Çözünürlük Dengesi', type: 'AYT', importance: 8, phase: 3 },
   { id: 84, subj: 'kim', title: 'Kimya ve Elektrik (Elektrokimya)', type: 'AYT', importance: 10, phase: 3 },
-  { id: 85, subj: 'kim', title: 'Karbon Kimyasına Giriş ve Organik Bileşikler', type: 'AYT', importance: 10, phase: 3 }
-];
-  // TYT Biyoloji
+  { id: 85, subj: 'kim', title: 'Karbon Kimyasına Giriş ve Organik Bileşikler', type: 'AYT', importance: 10, phase: 3 },
   { id: 86, subj: 'biy', title: 'Biyoloji ve Canlıların Ortak Özellikleri', type: 'TYT', importance: 5, phase: 1 },
   { id: 87, subj: 'biy', title: 'Canlıların Yapısında Bulunan Temel Bileşikler', type: 'TYT', importance: 10, phase: 1 },
   { id: 88, subj: 'biy', title: 'Hücre, Organeller ve Madde Geçişleri', type: 'TYT', importance: 10, phase: 1 },
@@ -527,7 +498,6 @@ const TOPICS = [
   { id: 90, subj: 'biy', title: 'Mitoz–Eşeysiz ve Mayoz–Eşeyli Üreme', type: 'TYT', importance: 9, phase: 1 },
   { id: 91, subj: 'biy', title: 'Kalıtım ve Biyolojik Çeşitlilik', type: 'TYT', importance: 10, phase: 1 },
   { id: 92, subj: 'biy', title: 'Ekosistem Ekolojisi ve Çevre Sorunları', type: 'TYT', importance: 8, phase: 1 },
-  // AYT Biyoloji
   { id: 93, subj: 'biy', title: 'Sinir Sistemi', type: 'AYT', importance: 8, phase: 2 },
   { id: 94, subj: 'biy', title: 'Endokrin Sistem ve Duyu Organları', type: 'AYT', importance: 8, phase: 2 },
   { id: 95, subj: 'biy', title: 'Destek ve Hareket Sistemi', type: 'AYT', importance: 6, phase: 2 },
@@ -539,83 +509,47 @@ const TOPICS = [
   { id: 101, subj: 'biy', title: 'Komünite ve Popülasyon Ekolojisi', type: 'AYT', importance: 10, phase: 3 },
   { id: 102, subj: 'biy', title: 'Genden Proteine ve Biyoteknoloji', type: 'AYT', importance: 10, phase: 3 },
   { id: 103, subj: 'biy', title: 'Canlılarda Enerji Dönüşümleri', type: 'AYT', importance: 10, phase: 3 },
-  { id: 104, subj: 'biy', title: 'Bitki Biyolojisi', type: 'AYT', importance: 10, phase: 3 }
-];
-  // TYT Sosyal
+  { id: 104, subj: 'biy', title: 'Bitki Biyolojisi', type: 'AYT', importance: 10, phase: 3 },
   { id: 105, subj: 'sos', title: 'Tarih', type: 'TYT', importance: 7, phase: 2 },
   { id: 106, subj: 'sos', title: 'Coğrafya', type: 'TYT', importance: 7, phase: 2 },
   { id: 107, subj: 'sos', title: 'Felsefe', type: 'TYT', importance: 6, phase: 2 },
   { id: 108, subj: 'sos', title: 'DKAB', type: 'TYT', importance: 5, phase: 2 },
-  // TYT Türkçe
   { id: 109, subj: 'turk', title: 'Paragraf ve Sözcikte Anlam', type: 'TYT', importance: 9, phase: 1 },
   { id: 110, subj: 'turk', title: 'Dil Bilgisi', type: 'TYT', importance: 8, phase: 1 },
   { id: 111, subj: 'turk', title: 'Yazım–Noktalama', type: 'TYT', importance: 5, phase: 1 }
 ];
 
-// ==================// DURUM ====================
-let state = {
-  topics: {},
-  studyMinutes: 0,
-  exams: [],
-  wrongNotes: [],
-  cloudSync: false,
-  apiKeys: { gemini: '', supabaseUrl: '', supabaseKey: '' }
-};
+const STAGE_LABELS = ['Başlanmadı','Çalışılıyor','Temel Bilgiler Öğrenildi','Soru Çözülmü','Eksikler Tespit Edildi','Tekrar Gerekli','Tamamlandı'];
+let state = { topics: {}, studyMinutes: 0, exams: [], wrongNotes: [], cloudSync: false, apiKeys: { gemini: '', supabaseUrl: '', supabaseKey: '' } };
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem('yks2027_state');
-    if (raw) state = JSON.parse(raw);
-  } catch { }
-  TOPICS.forEach(t => { if (!state.topics[t.id]) state.topics[t.id] = 0; });
-}
+function loadState() { try { const raw = localStorage.getItem('yks2027_state'); if (raw) state = JSON.parse(raw); } catch {} TOPICS.forEach(t => { if (!state.topics[t.id]) state.topics[t.id] = 0; }); }
+function saveState() { localStorage.setItem('yks2027_state', JSON.stringify(state)); }
 
-function saveState() {
-  localStorage.setItem('yks2027_state', JSON.stringify(state));
-}
-
-// ==================// YARDIMCI ====================
 function getSubj(key) { return SUBJECTS.find(s => s.key === key) || {}; }
-// ==================// NAVİGASYON ====================
+function stageColor(s) { const c = ['text-slate-500','text-yellow-400','text-blue-400','text-indigo-400','text-purple-400','text-rose-400','text-emerald-400']; return c[s] || c[0]; }
+
 function switchTab(tab) {
   document.querySelectorAll('section[id^="tab-"]').forEach(el => el.classList.add('hidden'));
   document.getElementById('tab-' + tab).classList.remove('hidden');
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.classList.remove('text-indigo-400','bg-indigo-500/10');
-    btn.classList.add('text-slate-400');
-  });
+  document.querySelectorAll('nav button').forEach(btn => { btn.classList.remove('text-indigo-400','bg-indigo-500/10'); btn.classList.add('text-slate-400'); });
   const active = document.getElementById('nav-' + tab);
-  if (active) {
-    active.classList.remove('text-slate-400');
-    active.classList.add('text-indigo-400','bg-indigo-500/10');
-  }
+  if (active) { active.classList.remove('text-slate-400'); active.classList.add('text-indigo-400','bg-indigo-500/10'); }
   lucide.createIcons();
   if (tab === 'dashboard') renderDashboard();
   if (tab === 'topics') renderTopics();
 }
 
-// ==================// KONU HARİTASI ====================
 function renderSubjectFilters() {
   const container = document.getElementById('subject-filters');
-  container.innerHTML = SUBJECTS.map(s => `
-    <button onclick="filterSubject('${s.key}')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:border-indigo-500 transition" id="filter-${s.key}">
-      ${getSubj(s.key).name}
-    </button>
-  `).join('');
+  container.innerHTML = SUBJECTS.map(s => `<button onclick="filterSubject('${s.key}')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:border-indigo-500 transition" id="filter-${s.key}">${getSubj(s.key).name}</button>`).join('');
 }
 
 let currentFilter = 'all';
 function filterSubject(key) {
   currentFilter = key;
-  document.querySelectorAll('.filter-btn').forEach(b => {
-    b.classList.remove('text-white','bg-indigo-600','border-indigo-500');
-    b.classList.add('text-slate-300','bg-slate-800','border-slate-700');
-  });
+  document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('text-white','bg-indigo-600','border-indigo-500'); b.classList.add('text-slate-300','bg-slate-800','border-slate-700'); });
   const btn = document.getElementById('filter-' + key);
-  if (btn) {
-    btn.classList.remove('text-slate-300','bg-slate-800','border-slate-700');
-    btn.classList.add('text-white','bg-indigo-600','border-indigo-500');
-  }
+  if (btn) { btn.classList.remove('text-slate-300','bg-slate-800','border-slate-700'); btn.classList.add('text-white','bg-indigo-600','border-indigo-500'); }
   renderTopics();
 }
 
@@ -630,45 +564,28 @@ function renderTopics() {
   container.innerHTML = filtered.map(t => {
     const s = getSubj(t.subj);
     const stage = state.topics[t.id] || 0;
-    return `
-      <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 hover:border-indigo-500/50 transition group">
-        <div class="flex items-center justify-between mb-2">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full ${s.bg} ${s.border} ${s.color} flex items-center justify-center text-[10px] font-bold">${t.type}</span>
-            <span class="text-xs font-bold text-white truncate">${t.title}</span>
-          </div>
-          <span class="text-[10px] font-bold ${stageColor(stage)} bg-slate-800/50 px-1.5 py-0.5 rounded">${STAGE_LABELS[stage]}</span>
-        </div>
-        <div class="flex items-center justify-between text-[10px]">
-          <span class="text-slate-500">${s.name} · Önem: ${t.importance}/10 · Faz ${t.phase}</span>
-          <div class="flex gap-1">
-            ${Array.from({length: 7}).map((_, i) => `
-              <button onclick="setStage(${t.id}, ${i})" class="w-5 h-5 rounded-full ${i <= stage ? 'bg-indigo-500' : 'bg-slate-800 border border-slate-700'} text-[9px] text-white font-bold transition" title="${STAGE_LABELS[i]}">${i + 1}</button>
-            `).join('')}
-          </div>
-        </div>
-      </div>
-    `;
+    return `<div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 hover:border-indigo-500/50 transition group"><div class="flex items-center justify-between mb-2"><div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full ${s.bg} ${s.border} ${s.color} flex items-center justify-center text-[10px] font-bold">${t.type}</span><span class="text-xs font-bold text-white truncate">${t.title}</span></div><span class="text-[10px] font-bold ${stageColor(stage)} bg-slate-800/50 px-1.5 py-0.5 rounded">${STAGE_LABELS[stage]}</span></div><div class="flex items-center justify-between text-[10px]"><span class="text-slate-500">${s.name} · Önem: ${t.importance}/10 · Faz ${t.phase}</span><div class="flex gap-1">${Array.from({length: 7}).map((_, i) => `<button onclick="setStage(${t.id}, ${i})" class="w-5 h-5 rounded-full ${i <= stage ? 'bg-indigo-500' : 'bg-slate-800 border border-slate-700'} text-[9px] text-white font-bold transition" title="${STAGE_LABELS[i]}">${i + 1}</button>`).join('')}</div></div></div>`;
   }).join('');
   lucide.createIcons();
 }
 
 function setStage(topicId, stage) {
   state.topics[topicId] = stage;
-// ==================// DASHBOARD ====================
+  saveState();
+  renderTopics();
+  renderDashboard();
+}
+
 function renderDashboard() {
   const total = TOPICS.length;
   const completed = Object.values(state.topics).filter(s => s === 6).length;
   const pct = total ? Math.round((completed / total) * 100) : 0;
   document.getElementById('total-completed-topics').textContent = completed;
   document.getElementById('total-topics-count').textContent = total;
-
-  const today = new Date();
-  today.setHours(0,0,0,0);
+  const today = new Date(); today.setHours(0,0,0,0);
   const examDate = new Date('2027-06-19T00:00:00');
   const days = Math.ceil((examDate - today) / (1000*60*60*24));
   document.getElementById('days-remaining').textContent = Math.max(0, days);
-
   const bar = document.getElementById('today-study-bar');
   const pctEl = document.getElementById('today-study-percent');
   const disp = document.getElementById('today-study-display');
@@ -676,39 +593,22 @@ function renderDashboard() {
   bar.style.width = pctStudy + '%';
   disp.textContent = state.studyMinutes + ' dk';
   pctEl.textContent = '%' + pctStudy + ' tamamlandı';
-
   const sb = document.getElementById('subject-progress-bars');
   sb.innerHTML = SUBJECTS.map(s => {
     const subjTopics = TOPICS.filter(t => t.subj === s.key);
     const done = subjTopics.filter(t => (state.topics[t.id] || 0) === 6).length;
     const p = subjTopics.length ? Math.round((done / subjTopics.length) * 100) : 0;
-    return `
-      <div class="mb-2">
-        <div class="flex justify-between text-[10px] mb-1">
-          <span class="text-white font-semibold">${s.name}</span>
-          <span class="text-slate-400">${done}/${subjTopics.length}</span>
-        </div>
-        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-          <div class="h-full ${s.bg.replace('/10','')} ${s.color} rounded-full" style="width: ${p}%"></div>
-        </div>
-      </div>
-    `;
+    return `<div class="mb-2"><div class="flex justify-between text-[10px] mb-1"><span class="text-white font-semibold">${s.name}</span><span class="text-slate-400">${done}/${subjTopics.length}</span></div><div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full ${s.bg.replace('/10','')} ${s.color} rounded-full" style="width: ${p}%"></div></div></div>`;
   }).join('');
 }
 
-// ==================// INIT ====================
 function init() {
   loadState();
   renderSubjectFilters();
   switchTab('dashboard');
   renderDashboard();
   renderTopics();
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
-
-  // AI send
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
   document.getElementById('ai-send')?.addEventListener('click', () => {
     const input = document.getElementById('ai-input');
     if (!input.value.trim()) return;
@@ -716,10 +616,7 @@ function init() {
     input.value = '';
     setTimeout(() => addAiMessage('bot', 'Bu özelliği kullanmak için Gemini API anahtarınızı "API & Bulut" menüsünden ekleyin.'), 500);
   });
-
-  document.getElementById('ai-input')?.addEventListener('keypress', e => {
-    if (e.key === 'Enter') document.getElementById('ai-send').click();
-  });
+  document.getElementById('ai-input')?.addEventListener('keypress', e => { if (e.key === 'Enter') document.getElementById('ai-send').click(); });
 }
 
 function addAiMessage(role, text) {
@@ -754,25 +651,5 @@ function saveCloudSettings() {
 
 init();
 </script>
-  saveState();
-  renderTopics();
-  renderDashboard();
-}
-function stageColor(s) {
-  const c = ['text-slate-500','text-yellow-400','text-blue-400','text-indigo-400','text-purple-400','text-rose-400','text-emerald-400'];
-  return c[s] || c[0];
-}
-  { id: 14, subj: 'mat', title: 'Polinomlar (TYT Düzeyi)', type: 'TYT', importance: 6, phase: 2 },
-  { id: 15, subj: 'mat', title: 'Permütasyon, Kombinasyon ve Olasılık', type: 'TYT', importance: 8, phase: 2 },
-  { id: 16, subj: 'mat', title: 'Veri ve İstatistik', type: 'TYT', importance: 7, phase: 2 },
-  { id: 17, subj: 'geo', title: 'Doğruda ve Üçgende Temel Kavramlar', type: 'TYT', importance: 9, phase: 1 },
-  { id: 18, subj: 'geo', title: 'Dik Üçgen ve Trigonometri (Temel)', type: 'TYT', importance: 10, phase: 1 },
-  { id: 19, subj: 'geo', title: 'Üçgenlerde Eşlik ve Benzerlik', type: 'TYT', importance: 9, phase: 1 },
-  { id: 20, subj: 'geo', title: 'Üçgenin Yardımcı Elemanları', type: 'TYT', importance: 7, phase: 1 },
-  { id: 21, subj: 'geo', title: 'Üçgende Alan', type: 'TYT', importance: 8, phase: 2 },
-  { id: 22, subj: 'geo', title: 'Çokgenler ve Dörtgenler', type: 'TYT', importance: 8, phase: 2 },
-  { id: 23, subj: 'geo', title: 'Özel Dörtgenler', type: 'TYT', importance: 9, phase: 2 },
-  { id: 24, subj: 'geo', title: 'Katı Cisimler (TYT Kapsamı)', type: 'TYT', importance: 9, phase: 2 }
-];
-
-const STAGE_LABELS = ['Başlanmadı','Çalışılıyor','Temel Bilgiler Öğrenildi','Soru Çözülmü','Eksikler Tespit Edildi','Tekrar Gerekli','Tamamlandı'];
+</body>
+</html>
