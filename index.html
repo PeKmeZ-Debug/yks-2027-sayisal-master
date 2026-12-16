@@ -522,7 +522,23 @@ const TOPICS = [
 const STAGE_LABELS = ['Başlanmadı','Çalışılıyor','Temel Bilgiler Öğrenildi','Soru Çözülmü','Eksikler Tespit Edildi','Tekrar Gerekli','Tamamlandı'];
 let state = { topics: {}, studyMinutes: 0, exams: [], wrongNotes: [], cloudSync: false, apiKeys: { gemini: '', supabaseUrl: '', supabaseKey: '' } };
 
-function loadState() { try { const raw = localStorage.getItem('yks2027_state'); if (raw) state = JSON.parse(raw); } catch {} TOPICS.forEach(t => { if (!state.topics[t.id]) state.topics[t.id] = 0; }); }
+function loadState() { try { const raw = localStorage.getItem('yks2027_state'); if (raw) state = JSON.parse(raw); } catch {} TOPICS.forEach(t => { if (!state.topics[t.id]) state.topics[t.id] = 0; });
+  // Input alanlarını doldur
+  const k = document.getElementById('gemini-api-key');
+  const u = document.getElementById('supabase-url');
+  const s = document.getElementById('supabase-key');
+  const c = document.getElementById('cloud-sync');
+  if (k) k.value = state.apiKeys?.gemini || '';
+  if (u) u.value = state.apiKeys?.supabaseUrl || '';
+  if (s) s.value = state.apiKeys?.supabaseKey || '';
+  if (c) c.checked = state.cloudSync === true;
+  // Badge güncelle
+  const badge = document.getElementById('ai-status-badge');
+  if (badge) {
+    badge.textContent = state.apiKeys?.gemini ? 'API Aktif' : 'Yerel Mod';
+    badge.className = state.apiKeys?.gemini ? 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-900/30 text-emerald-300 border border-emerald-500/50' : 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700';
+  }
+}
 function saveState() { localStorage.setItem('yks2027_state', JSON.stringify(state)); }
 
 function getSubj(key) { return SUBJECTS.find(s => s.key === key) || {}; }
